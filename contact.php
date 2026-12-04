@@ -1,5 +1,4 @@
 <?php
-
 $server = "localhost";
 $username = "root";
 $password = "";
@@ -8,28 +7,29 @@ $dbname = "adoption";
 $con = mysqli_connect($server, $username, $password, $dbname);
 
 if (!$con) {
-    die("Connection failed: " . mysqli_connect_error());
+    die("Connection failed");
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $massege = trim($_POST['massege'] ?? '');
 
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $phone = $_POST['phone'];
-    $massege = $_POST['massege'];
+    $sql = "INSERT INTO message (name, email, phone, message) VALUES (?, ?, ?, ?)";
+    $stmt = mysqli_prepare($con, $sql);
 
-    $sql = "INSERT INTO message (name, email, phone, message)
-    VALUES ('$name', '$email', '$phone', '$massege')";
-
-    if ($con->query($sql) == true) {
-        echo "<script>alert('Your Message Submitted!');</script>";
-        header("Location: index.php");
-        exit();
-    } else {
-        echo "Error: " . $con->error;
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $phone, $massege);
+        if (mysqli_stmt_execute($stmt)) {
+            echo "success";
+            exit();
+        } else {
+            echo "error";
+            exit();
+        }
+        mysqli_stmt_close($stmt);
     }
 }
-
-$con->close();
-
+mysqli_close($con);
 ?>

@@ -276,7 +276,7 @@
 
                 <p>Meet your future companion.</p>
 
-            </div>
+            </div> 
 
             <div class="step">
 
