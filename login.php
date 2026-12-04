@@ -21,12 +21,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             VALUES ('$email', '$password')";
 
     if (mysqli_query($con, $sql)) {
-        // echo "Successfully Inserted";
+        header("Location: index.php");
+        exit();
     } else {
         // echo "Error: " . mysqli_error($con);
     }
 }
-
+// INSERT INTO `pet` (`SI.NO`, `email`, `password`) VALUES ('1', 'simran@email.com', 'simran');
 mysqli_close($con);
 
 ?>
@@ -175,6 +176,84 @@ mysqli_close($con);
         </div>
 
     </div>
+
+    <script>
+
+const password=document.getElementById("password");
+
+const confirmPassword=document.getElementById("confirmPassword");
+
+const toggle=document.querySelector(".togglePassword");
+
+const bar=document.getElementById("strengthBar");
+
+toggle.onclick=()=>{
+
+if(password.type==="password"){
+
+password.type="text";
+
+toggle.innerHTML='<i class="fa-solid fa-eye-slash"></i>';
+
+}else{
+
+password.type="password";
+
+toggle.innerHTML='<i class="fa-solid fa-eye"></i>';
+
+}
+
+}
+
+password.addEventListener("keyup",()=>{
+
+let value=password.value.length;
+
+if(value<5){
+
+bar.style.width="30%";
+
+bar.style.background="red";
+
+}
+
+else if(value<8){
+
+bar.style.width="60%";
+
+bar.style.background="orange";
+
+}
+
+else{
+
+bar.style.width="100%";
+
+bar.style.background="green";
+
+}
+
+});
+
+document.getElementById("registerForm").onsubmit=function(e){
+
+e.preventDefault();
+
+if(password.value!==confirmPassword.value){
+
+alert("Passwords do not match!");
+
+return;
+
+}
+
+alert("🎉 Registration Successful! Welcome to PetAdopt ❤️");
+
+window.location="login.php";
+
+}
+
+</script>
 </body>
 
 </html>

@@ -24,9 +24,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sql = "INSERT INTO pet1 (Name, email, phone, Date, Gender, Password) VALUES ('$name', '$email', '$phone', '$date', '$gender', '$password')";
 
     if ($con->query($sql) === true) {
-        // echo "Successfully Inserted";
+        header("Location: login.php");
+        exit();
     } else {
-
         echo "Error: " . $sql . "<br>" . $con->error;
     }
 
@@ -34,7 +34,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 $con->close();
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
  

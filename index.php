@@ -16,6 +16,7 @@
 
 <body>
 
+
     <header>
 
         <nav class="navbar">
@@ -52,16 +53,14 @@
                     <i class="fa-solid fa-user-plus"></i>
                     Register
                 </a>
-
-                <a href="regdash.php" class="register-btn">📊
-                    Dashboard
-                </a>
+                <a href="regdash.php" class="dashboard-btn">📈Dashboard</a>
 
             </div>
 
         </nav>
 
     </header>
+
 
     <section class="hero" id="home">
 
@@ -157,7 +156,7 @@
         <div class="category-container">
 
             <div class="card">
-                <img src="images/dogs.jpg">
+                <img src="images/dog.jpg">
                 <h3>Dogs</h3>
                 <p>Friendly, loyal and protective companions.</p>
             </div>
@@ -169,9 +168,9 @@
             </div>
 
             <div class="card">
-                <img src="images/parrot.jpg">
-                <h3>White Parrot</h3>
-                <p>White parrots that brighten every home.</p>
+                <img src="images/bird.jpg">
+                <h3>Birds</h3>
+                <p>Colorful birds that brighten every home.</p>
             </div>
 
             <div class="card">
@@ -182,7 +181,7 @@
 
             <div class="card">
                 <img src="images/fish.jpg">
-                <h3>Gold Fish</h3>
+                <h3>Fish</h3>
                 <p>Beautiful aquatic friends for peaceful homes.</p>
             </div>
 
@@ -191,33 +190,6 @@
                 <h3>Hamsters</h3>
                 <p>Small, active and fun-loving pets.</p>
             </div>
-
-
-             <div class="card">
-                <img src="images/canary.jpg">
-                <h3>Canary Bird</h3>
-                <p>Small, active and fun-loving pets.</p>
-            </div>
-
-
-             <div class="card">
-                <img src="images/turtle.jpg">
-                <h3>Turtle</h3>
-                <p>Small, active and fun-loving pets.</p>
-            </div>
-
-             <div class="card">
-                <img src="images/duck.jpg">
-                <h3>Duck</h3>
-                <p>Small, active and fun-loving pets.</p>
-            </div>
-
-             <div class="card">
-                <img src="images/goat.jpg">
-                <h3>Goat</h3>
-                <p>Small, active and fun-loving pets.</p>
-            </div>
-
 
         </div>
 
@@ -231,37 +203,37 @@
 
             <div class="pet-card">
 
-                <img src="images/dog.jpg">
+                <img src="images/Golden Retriever.jpg">
 
                 <h3>Bruno</h3>
 
                 <p>Golden Retriever • 2 Years</p>
 
-                <button><a href="login.php" style="text-decoration:none; font-size:lagre;">Adopt Me ❤️</a></button>
+                <button>Adopt Me ❤️</button>
 
             </div>
 
             <div class="pet-card">
 
-                <img src="images/cat2.jpg">
+                <img src="images/Persian Cat.jpg">
 
                 <h3>Luna</h3>
 
                 <p>Persian Cat • 1 Year</p>
 
-                <button><a href="login.php" style="text-decoration:none; font-size:lagre;">Adopt Me ❤️</a></button>
+                <button>Adopt Me ❤️</button>
 
             </div>
 
             <div class="pet-card">
 
-                <img src="images/parrot2.jpg">
+                <img src="images/parrot.jpg">
 
                 <h3>Coco</h3>
 
                 <p>Parrot • 3 Years</p>
 
-                <button><a href="login.php" style="text-decoration:none; font-size:lagre;">Adopt Me ❤️</a></button>
+                <button>Adopt Me ❤️</button>
 
             </div>
 
@@ -325,15 +297,15 @@
 
         <h2>Contact Us</h2>
 
-        <form>
+        <form action="contact.php" method="POST">
 
-            <input type="text" placeholder="Your Name">
+            <input type="text" name="name" placeholder="Your Name">
 
-            <input type="email" placeholder="Email">
+            <input type="email" name="email" placeholder="Email">
 
-            <input type="text" placeholder="Phone">
+            <input type="text" name="phone" placeholder="Phone">
 
-            <textarea rows="6" placeholder="Your Message"></textarea>
+            <textarea rows="6" name="massege" placeholder="Your Message"></textarea>
 
             <button>Send Message</button>
 
@@ -370,8 +342,23 @@
         </p>
 
     </footer>
+
     <script src="script.js"></script>
 
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
