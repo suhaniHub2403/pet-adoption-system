@@ -168,7 +168,7 @@
             </div>
 
             <div class="card">
-                <img src="images/bird.jpg">
+                <img src="images/canary.jpg">
                 <h3>Birds</h3>
                 <p>Colorful birds that brighten every home.</p>
             </div>
@@ -203,7 +203,7 @@
 
             <div class="pet-card">
 
-                <img src="images/Golden Retriever.jpg">
+                <img src="images/dog.jpg">
 
                 <h3>Bruno</h3>
 
@@ -215,7 +215,7 @@
 
             <div class="pet-card">
 
-                <img src="images/Persian Cat.jpg">
+                <img src="images/Cat.jpg">
 
                 <h3>Luna</h3>
 
@@ -343,7 +343,7 @@
 
     </footer>
 
-    <script src="script.js"></script>
+           <script src="script.js"></script>
 
 </body>
 
